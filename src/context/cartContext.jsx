@@ -29,7 +29,15 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  return <CartContext.Provider value={{ allItems, setItems, addToCart, removeFromCart }}>{children}</CartContext.Provider>;
+  const updateQuantity = (cartItem, quantity) => {
+    setAllItems((prevItems) => {
+      return prevItems.map((item) => {
+        return item.id === cartItem.id ? { ...item, quantity: item.quantity + quantity } : item;
+      });
+    });
+  };
+
+  return <CartContext.Provider value={{ allItems, setItems, addToCart, removeFromCart, updateQuantity }}>{children}</CartContext.Provider>;
 };
 
 export const useCart = () => {
