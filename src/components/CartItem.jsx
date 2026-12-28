@@ -11,7 +11,7 @@ const CartItem = ({ item, fromCart }) => {
 
       <div className={fromCart ? 'mt-18' : 'mt-12'}>
         <h1 className={`text-zinc-700 ${fromCart && 'text-sm'}`}>{name}</h1>
-        <span className={`text-pink-400 ${fromCart && 'text-sm'}`}>${price}</span>
+        <span className={`text-pink-400 ${fromCart && 'text-sm'}`}>€{price}</span>
       </div>
 
       <div className="mt-auto">
