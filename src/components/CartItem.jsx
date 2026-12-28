@@ -1,17 +1,22 @@
 import CartButtons from './CartButtons';
 
-const CartItem = ({ item }) => {
+const CartItem = ({ item, fromCart }) => {
   const { id, name, imageUrl, price } = item;
 
   return (
-    <div key={id} className="group relative flex h-108 w-full flex-col gap-y-2 rounded-md border border-zinc-200 bg-white p-6">
-      <img src={imageUrl} alt={name} width={300} height={300} className="h-64 mt-12 object-contain transition-all duration-300 group-hover:-translate-y-2" />
-
-      <div className="absolute bottom-5 left-5">
-        <h1 className="text-sm text-zinc-700">{name}</h1>
-        <span className="text-sm text-pink-400">${price}</span>
+    <div key={id} className={`group relative flex w-full flex-col overflow-hidden rounded-md border border-zinc-200 bg-white ${fromCart ? 'min-h-64 p-3' : 'h-96 p-4'}`}>
+      <div className={`flex w-full shrink-0 items-center justify-center ${fromCart ? 'h-30' : 'h-64'}`}>
+        <img src={imageUrl} alt={name} className={`h-full w-full object-contain transition-all duration-300 ${fromCart ? 'mt-30' : 'mt-14 group-hover:-translate-y-2'} `} />
       </div>
-      <CartButtons  item={item} />
+
+      <div className={fromCart ? 'mt-18' : 'mt-12'}>
+        <h1 className={`text-zinc-700 ${fromCart && 'text-sm'}`}>{name}</h1>
+        <span className={`text-pink-400 ${fromCart && 'text-sm'}`}>${price}</span>
+      </div>
+
+      <div className="mt-auto">
+        <CartButtons item={item} fromCart={fromCart} />
+      </div>
     </div>
   );
 };
