@@ -31,7 +31,7 @@ const CartButtons = ({ item, fromCart }) => {
                 +
               </button>
             </div>
-            <button onClick={() => removeFromCart(item)} className="bg-pink-300 mx-auto mt-2 block rounded-md px-2 py-1 text-xs text-white hover:bg-pink-500 transition-colors">
+            <button onClick={() => removeFromCart(item)} className=" bg-pink-300 float-end mt-2 block rounded-md px-2 py-1 text-xs text-white hover:bg-pink-500 transition-colors">
               Remove
             </button>
           </div>
