@@ -8,7 +8,7 @@ const ShoppingCart = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [cartItems, setCartItems] = useState([]);
   const [totalPrice, setTotalPrice] = useState(0);
-  const { allItems } = useCart();
+  const { allItems, setLocalStorage } = useCart();
 
   const toggleCart = () => {
     setIsOpen(!isOpen);
@@ -20,6 +20,8 @@ const ShoppingCart = () => {
 
     const price = itemsInCart.reduce((total, item) => (total += item.price * item.quantity), 0);
     setTotalPrice(price);
+
+    setLocalStorage();
   }, [allItems]);
 
   return (

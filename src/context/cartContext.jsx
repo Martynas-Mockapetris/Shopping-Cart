@@ -1,5 +1,6 @@
 import { allProducts } from '../assets/data';
 import { createContext, useState, useContext } from 'react';
+import { getItemFromStorage, getParsedItemFromStorage, setItemInStorage } from '../utilities/localStorageFns';
 
 const CartContext = createContext();
 
@@ -37,7 +38,26 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  return <CartContext.Provider value={{ allItems, setItems, addToCart, removeFromCart, updateQuantity }}>{children}</CartContext.Provider>;
+  const setLocalStorage = () => {
+    if(allItems.length > 0) {
+      const itemsInCart = allItems.filter((item) => item.inCart)
+      setItemInStorage('cartItems', itemsInCart);
+    }
+  }
+
+  const setCartItemsFromStorage = () => {
+    if (getItemFromStorage('cartItems') !== null) {
+      const storageItems = getParsedItemFromStorage('cartItems');
+      setAllItems((prevItems) => {
+        return prevItems.map((item) => {
+          const matchedItem = storageItems.find((storageItem) => storageItem.id === item.id);
+          return matchedItem ? matchedItem : item;
+        });
+      });
+    }
+  };
+
+  return <CartContext.Provider value={{ allItems, setItems, addToCart, removeFromCart, updateQuantity, setLocalStorage, setCartItemsFromStorage }}>{children}</CartContext.Provider>;
 };
 
 export const useCart = () => {

@@ -2,17 +2,22 @@ import { useEffect } from 'react';
 import { useCart } from './context/cartContext';
 import CartItem from './components/CartItem';
 import ShoppingCart from './components/ShoppingCart';
+import { getItemFromStorage, getParsedItemFromStorage } from './utilities/localStorageFns';
 
 const App = () => {
-  const { allItems, setItems } = useCart();
+  const { allItems, setItems, setCartItemsFromStorage } = useCart();
 
   useEffect(() => {
     setItems();
+
+    if(getParsedItemFromStorage('cartItems')?.length !== 0 && getItemFromStorage('cartItems') !== null) {
+      setCartItemsFromStorage();
+    }
   }, []);
 
-  useEffect(() => {
-    console.log(allItems);
-  }, [allItems]);
+  // useEffect(() => {
+  //   console.log(allItems);
+  // }, [allItems]);
 
   return (
     <div className="grid place-items-center py-20">
