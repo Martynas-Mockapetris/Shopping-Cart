@@ -1,16 +1,85 @@
-# React + Vite
+# Shopping Cart
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive shopping cart application built with React, featuring a modern product showcase and dynamic cart management experience. Browse available products, add items to your cart, adjust quantities, and track your total purchase value through a responsive shopping interface.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Product Showcase** – Browse a collection of products displayed in a responsive grid layout.
+- **Add to Cart** – Add products to your shopping cart with interactive controls.
+- **Dynamic Quantity Management** – Increase or decrease product quantities directly from the cart.
+- **Remove Products** – Remove individual products from the shopping cart.
+- **Shopping Cart Sidebar** – Toggle a sliding cart panel to view selected products.
+- **Real-Time Price Calculation** – Automatically calculate the total price based on product quantities.
+- **Cart Item Counter** – Display the number of different products currently in the cart.
+- **Persistent Cart Data** – Preserve selected products and quantities using browser localStorage.
+- **Reusable Components** – Share product cards and cart controls across different parts of the application.
+- **Responsive Design** – Adapt the product grid and shopping cart interface to different screen sizes.
+- **Custom Styling** – Create an interactive interface using Tailwind CSS and custom component layouts.
 
-## React Compiler
+## 🛠️ Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** – Component-based architecture and reusable UI elements.
+- **JavaScript (ES6+)** – Application logic and interactive functionality.
+- **Tailwind CSS** – Responsive layouts, utility-first styling and component design.
+- **Vite** – Development environment and build tooling.
+- **React Context API** – Share shopping cart state and functionality across components.
+- **React Hooks** – `useState`, `useEffect` and `useContext` for state management and side effects.
+- **Browser localStorage** – Persist shopping cart selections and quantities between visits.
+- **Lucide React** – Icon library for shopping cart navigation and interface controls.
+- **Intl.NumberFormat** – Format prices using localized currency formatting.
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+To run the project locally:
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Martynas-Mockapetris/Shopping-Cart.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd Shopping-Cart
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL provided by Vite in your browser.
+
+## 📚 What I Practiced
+
+- Building reusable React components and organizing application structure.
+- Managing shared application state using React Context API.
+- Creating and consuming custom context hooks.
+- Using `useState` to manage shopping cart data and interface interactions.
+- Using `useEffect` to synchronize application state with localStorage.
+- Implementing persistent data storage using browser localStorage.
+- Working with array methods such as `map()`, `filter()`, `find()` and `reduce()`.
+- Updating nested objects and arrays immutably using the spread operator.
+- Implementing dynamic product selection and quantity management.
+- Calculating shopping cart totals based on product prices and quantities.
+- Creating reusable components with conditional rendering and dynamic styling.
+- Building responsive layouts and interactive components with Tailwind CSS.
+- Formatting currency values using the JavaScript Internationalization API.
+
+## 👨‍💻 Author
+
+**Martynas Mockapetris**
+
+- GitHub: [Martynas-Mockapetris](https://github.com/Martynas-Mockapetris)
+
+## 📄 License
+
+This project is created for educational and portfolio purposes.
